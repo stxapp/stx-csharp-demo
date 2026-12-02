@@ -41,6 +41,8 @@ jobs:
             path: combos/Combos.csproj
           - project: fill-modes
             path: fill-modes/FillModes.csproj
+          - project: create-spreads
+            path: create-spreads/CreateSpreads.csproj
     steps:
       - uses: actions/checkout@v4
 
