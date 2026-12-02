@@ -37,13 +37,13 @@ Console.WriteLine($"{game.Title} ({game.Competition}), home team {home}");
 // Each line is the home team's spread: -6.5 means the home team wins by 7 or more, 4.5 that it
 // wins or loses by 4 or fewer. A whole number can push, so -6 is refused. Some competitions take
 // the full game only; the 1st half and quarter then come back unsupported_rule.
-STXNewMarket[] markets =
+ISTXNewMarket[] markets =
 [
-    STXNewMarket.Spread(-6.5),
-    STXNewMarket.Spread(4.5),
-    STXNewMarket.Spread(-3.5, STXMarketRule.SpreadFirstHalf),
-    STXNewMarket.Spread(-1.5, STXMarketRule.SpreadFirstQuarter),
-    STXNewMarket.Spread(-6),
+    new STXNewSpread(-6.5),
+    new STXNewSpread(4.5),
+    new STXNewSpread(-3.5, STXMarketRule.SpreadFirstHalf),
+    new STXNewSpread(-1.5, STXMarketRule.SpreadFirstQuarter),
+    new STXNewSpread(-6),
 ];
 var create = args.Contains("--create");
 var results = await app.CreateMarketsAsync(game.EventId!, markets, dryRun: !create);
