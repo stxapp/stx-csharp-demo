@@ -9,8 +9,9 @@ Example applications for the STX C# SDK ([`STX.Sdk`](https://www.nuget.org/packa
 | [`combo-maker/`](./combo-maker) | A console program that quotes every combo request as a maker and reports how each one ends. | Market makers quoting combos. |
 | [`combos/`](./combos) | A console program that buys a small combo from the best maker quote and cashes it out. | Players and apps that offer combos. |
 | [`fill-modes/`](./fill-modes) | A console program that places post-only and fill-or-kill orders and shows what the exchange does with each. | Makers who must never take, and orders that must fill in full or not at all. |
+| [`create-spreads/`](./create-spreads) | A console program that lists spread markets on a basketball or football game as your OAuth app, with a dry run first. Needs an app with `markets.write` on an IP allow-list, not an API key. | Apps that list their own markets. |
 
-All five target .NET 10 and use `STX.Sdk` 2.
+All six target .NET 10 and use `STX.Sdk` 2.
 
 ## Prerequisites
 
@@ -73,7 +74,12 @@ cd fill-modes
 dotnet run
 ```
 
-See [`console/README.md`](./console/README.md), [`webapi/README.md`](./webapi/README.md), [`combo-maker/README.md`](./combo-maker/README.md), [`combos/README.md`](./combos/README.md) and [`fill-modes/README.md`](./fill-modes/README.md) for what each app does.
+```bash
+cd create-spreads
+STX_HOST=demo.stxapp.io STX_OAUTH_CLIENT_ID=your-client-id STX_OAUTH_CLIENT_SECRET=your-client-secret dotnet run
+```
+
+See [`console/README.md`](./console/README.md), [`webapi/README.md`](./webapi/README.md), [`combo-maker/README.md`](./combo-maker/README.md), [`combos/README.md`](./combos/README.md), [`fill-modes/README.md`](./fill-modes/README.md) and [`create-spreads/README.md`](./create-spreads/README.md) for what each app does.
 
 ## Docs
 
