@@ -2,7 +2,7 @@
 
 A console program that lists spread markets on a basketball or football game as your app: the full game, the 1st half and the 1st quarter. It runs as a dry run unless you pass `--create`: every check runs on the exchange and nothing is created.
 
-It needs an OAuth app that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. An API key cannot create markets. [List your own markets on STX](https://docs.stxapp.io/apps/creating-markets/) explains how to get an app.
+It needs an OAuth app that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. An API key cannot create markets. [List your own markets on STX](https://docs.stxapp.io/build/creating-markets/) explains how to get an app.
 
 ## Run
 
