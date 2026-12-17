@@ -18,8 +18,8 @@ name: Live
 #   ONTARIO_DEMO_MAKER_API_KEY_ID, ONTARIO_DEMO_MAKER_API_KEY_PEM
 #
 # The fill-modes job runs fill-modes/ with the player's key. On US demo, which offers
-# post-only and fill-or-kill, it checks each step's outcome. Ontario demo runs a
-# release from before fill modes, which places them as normal orders: there it checks
+# post-only and fill-or-kill, it checks each step's outcome. Ontario demo offers them
+# too. On an exchange that places them as normal orders (expect: ignored), it checks
 # the sample noticed, cancelled that order and stopped before the steps that trade.
 #
 # Never runs on pull requests, so the secrets are not exposed to them.
@@ -97,7 +97,7 @@ jobs:
       matrix:
         include:
           - { name: us-demo, prefix: US_DEMO, region: us, env: demo, expect: taken }
-          - { name: ontario-demo, prefix: ONTARIO_DEMO, region: ontario, env: demo, expect: ignored }
+          - { name: ontario-demo, prefix: ONTARIO_DEMO, region: ontario, env: demo, expect: taken }
     name: fill-modes (${{ matrix.name }})
     env:
       STX_REGION: ${{ matrix.region }}
