@@ -46,6 +46,11 @@ kill -INT "$pid" 2>/dev/null || true
 wait "$pid" || true
 echo "--- combo-maker"; cat "$log"
 
+# A demo exchange can lack two open markets from different events for a while: skip, don't fail.
+if grep -q '^Found [0-9]* open market(s) from different events' "$req"; then
+  echo "::notice::not enough open markets for a combo on $name right now; combos is skipped"
+  exit 0
+fi
 sell=$(awk '/^Cash out:/ { print substr($3, 1, 8) }' "$req")
 [ -n "$buy" ] || { echo "::error::combos opened no request on $name"; exit 1; }
 grep -q "^\[quoted\]   $buy " "$log" || { echo "::error::combo-maker did not quote request $buy on $name"; exit 1; }
