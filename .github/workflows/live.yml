@@ -125,7 +125,11 @@ jobs:
       - name: fill-modes
         run: |
           set -o pipefail
-          dotnet run --no-build --configuration Release --project fill-modes/FillModes.csproj | tee fill-modes.log
+          status=0
+          dotnet run --no-build --configuration Release --project fill-modes/FillModes.csproj | tee fill-modes.log || status=$?
+          # A demo exchange can have no suitable market for a while: skip, don't fail.
+          if grep -q '^No open market on ' fill-modes.log; then echo "::notice::no suitable open market on ${{ matrix.name }} right now; fill-modes is skipped"; exit 0; fi
+          [ "$status" = 0 ] || exit "$status"
           need() { grep -qE "$1" fill-modes.log || { echo "::error::fill-modes on ${{ matrix.name }}: no line matching '$1'"; exit 1; }; }
           if [ "${{ matrix.expect }}" = taken ]; then
             need '^Resting: .* (accepted|open) post_only @ '
